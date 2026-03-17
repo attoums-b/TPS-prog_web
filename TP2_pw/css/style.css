@@ -1,0 +1,126 @@
+body {
+    position: relative;
+    background-image: url('../images/lol_pic2.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* Couche sombre par-dessus l'image */
+body::before {
+    content: "";
+    position: fixed; /* couvre tout l'écran */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(128, 128, 128, 0.5);
+    
+    z-index: -1; /* reste derrière le contenu */
+}
+.figure {
+    position: relative;
+    overflow: hidden; /* empêche tout débordement */
+}
+
+.figure-caption {
+    background: rgba(0, 0, 0, 0.7);
+    
+    opacity: 0;              /* caché au départ */
+    transform: translateY(100%); /* en dehors de l’image */
+    
+    transition: all 0.3s ease;
+}
+
+/* Au hover */
+.figure:hover .figure-caption {
+    opacity: 1;
+    transform: translateY(0); /* remonte dans l’image */
+}
+    
+    /* Au survol d'une carte, on ajoute un effet de relief */
+    .figure:hover img {
+        /* box-shadow : crée une ombre autour de l'image */
+        /* 5px 5px = décalage horizontal et vertical */
+        /* 15px = flou de l'ombre */
+        /* rgba(0,0,0,0.5) = couleur noire avec 50% de transparence */
+        box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.5);
+
+        /* transform scale : agrandit légèrement la carte (1.05 = +5%) */
+        transform: scale(1.05);
+    }
+
+    /* transition : rend l'effet progressif (pas instantané) */
+    /* 0.3s = l'animation dure 0.3 secondes */
+    .figure img {
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+
+/* ============================================ */
+/* ANIMATION D'ENTREE DES CARTES                */
+/* ============================================ */
+
+/* @keyframes = on définit une animation étape par étape */
+/* "arriveeGauche" = le nom qu'on donne à cette animation */
+
+@keyframes arriveeGauche {
+    /* from = état de départ (début de l'animation) */
+    from {
+        /* translateX(-100vw) : la carte commence hors de l'écran à gauche */
+        /* rotateY(90deg) : la carte est tournée sur elle-même (effet 3D) */
+        transform: translateX(-100vw) rotateY(90deg);
+
+        /* La carte est invisible au départ */
+        opacity: 0;
+    }
+
+    /* to = état final (fin de l'animation) */
+    to {
+        /* La carte revient à sa position normale */
+        transform: translateX(0) rotateY(0deg);
+
+        /* La carte devient visible */
+        opacity: 1;
+    }
+}
+
+/* On applique l'animation à toutes les cartes (figure) */
+.figure {
+    /* Nom de l'animation à jouer */
+    animation-name: arriveeGauche;
+
+    /* Durée de l'animation : 1.5 secondes */
+    animation-duration: 1.5s;
+
+    /* L'animation ne joue qu'une seule fois */
+    animation-fill-mode: forwards;
+
+    /* ease-out = l'animation ralentit à la fin (plus naturel) */
+    animation-timing-function: ease-out;
+}
+
+/* ============================================ */
+/* DELAI DIFFERENT POUR CHAQUE CARTE            */
+/* Les cartes arrivent les unes après les autres */
+/* ============================================ */
+
+/* 1ère carte (Thresh) : arrive immédiatement */
+.row:nth-of-type(2) .figure {
+    animation-delay: 0s;
+}
+
+/* 2ème carte (Ivern) : arrive après 0.3 secondes */
+.row:nth-of-type(4) .col-md-4:nth-child(1) .figure {
+    animation-delay: 0.3s;
+}
+
+/* 3ème carte (Taric) : arrive après 0.6 secondes */
+.row:nth-of-type(4) .col-md-4:nth-child(2) .figure {
+    animation-delay: 0.6s;
+}
